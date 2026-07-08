@@ -1,0 +1,22 @@
+[build-system]
+requires = [ "setuptools>=68" ]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "key-maker"
+version = "0.1.0"
+description = "Measure a pin-tumbler key with a caliper and generate a 3D-printable STL of the blade."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [ { name = "Alex Glowacki" } ]
+# Deliberately empty: everything used (dataclasses, json, struct, math,
+# argparse, pathlib) is Python standard library.
+dependencies = [  ]
+
+[project.scripts]
+key-duplicator = "main:main"
+
+[tool.setuptools]
+py-modules = [ "main" ]
+packages = [ "key_maker" ]
