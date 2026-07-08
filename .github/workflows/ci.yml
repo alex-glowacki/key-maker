@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package
+        run: pip install -e .
+
+      - name: Smoke test -- generate an STL from a sample profile
+        run: |
+          cat > /tmp/sample_profile.json <<'EOF'
+          {
+              "name": "ci_sample",
+              "blade_length": 25.0,
+              "blade_height": 9.5,
+              "thickness": 2.6,
+              "tip_taper_length": 3.0,
+              "cuts": [[6.0, 2.0], [10.5, 3.5], [15.0, 1.5], [19.5, 3.0]],
+              "cut_angle_deg": 90.0,
+              "bow_length": 20.0,
+              "bow_height": 26.0,
+              "hole_diameter": 6.0,
+              "hole_offset": 10.0
+          }
+          EOF
+          key-maker --load /tmp/sample_profile.json --outdir /tmp/ci_output
+
+      - name: Validate the generated STL
+        run: |
+          python - <<'EOF'
+          import struct
+
+          path = "/tmp/ci_output/ci_sample.stl"
+          with open(path, "rb") as f:
+              data = f.read()
+
+          n_tri = struct.unpack("<I", data[80:84])[0]
+          expected_size = 84 + 50 * n_tri
+          assert len(data) == expected_size, "STL file size doesn't match its triangle count"
+          assert n_tri > 0, "STL has zero triangles"
+
+          offset = 84
+          bad_normals = 0
+          for _ in range(n_tri):
+              nx, ny, nz = struct.unpack("<3f", data[offset:offset + 12])
+              if (nx, ny, nz) == (0.0, 0.0, 0.0):
+                  bad_normals += 1
+              offset += 50
+
+          assert bad_normals == 0, f"{bad_normals} degenerate (zero-normal) triangles found"
+          print(f"OK: {n_tri} triangles, all normals valid.")
+          EOF
+
+      - name: Upload sample STL as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-sample-key-py${{ matrix.python-version }}
+          path: /tmp/ci_output/ci_sample.stl
