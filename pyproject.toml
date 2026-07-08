@@ -15,7 +15,7 @@ authors = [ { name = "Alex Glowacki" } ]
 dependencies = [  ]
 
 [project.scripts]
-key-duplicator = "main:main"
+key-maker = "main:main"
 
 [tool.setuptools]
 py-modules = [ "main" ]
