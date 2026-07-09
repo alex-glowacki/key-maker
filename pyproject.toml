@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "key-maker"
-version = "0.1.0"
+version = "0.2.0a1"
 description = "Measure a pin-tumbler key with a caliper and generate a 3D-printable STL of the blade."
 readme = "README.md"
 requires-python = ">=3.10"
