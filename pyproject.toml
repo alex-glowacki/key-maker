@@ -7,16 +7,24 @@ name = "key-maker"
 version = "0.1.0"
 description = "Measure a pin-tumbler key with a caliper and generate a 3D-printable STL of the blade."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [ { name = "Alex Glowacki" } ]
-# Deliberately empty: everything used (dataclasses, json, struct, math,
-# argparse, pathlib) is Python standard library.
+authors = [ { name = "Alex Glowacki", email = "alex.glowacki@acgservicesnd.com" } ]
 dependencies = [  ]
 
-[project.scripts]
-key-maker = "main:main"
+[project.optional-dependencies]
+dev = [ "pytest>=8.0", "pytest-cov", "black", "ruff" ]
 
-[tool.setuptools]
-py-modules = [ "main" ]
-packages = [ "key_maker" ]
+[tool.setuptools.packages.find]
+where = [ "src" ]
+
+[tool.pytest.ini_options]
+testpaths = [ "tests" ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100
+target-version = "py310"
