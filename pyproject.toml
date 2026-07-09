@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [ { name = "Alex Glowacki", email = "alex.glowacki@acgservicesnd.com" } ]
-dependencies = [  ]
+dependencies = [ "textual>=0.58" ]
 
 [project.optional-dependencies]
 dev = [ "pytest>=8.0", "pytest-cov", "black", "ruff" ]
