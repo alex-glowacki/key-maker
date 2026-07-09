@@ -8,7 +8,7 @@ where on the key to put the calipers.
 from __future__ import annotations
 
 from .profile import KeyProfile
-
+                    
 
 def _ask_float(prompt: str, minimum: float = 0.0) -> float:
     while True:
@@ -39,11 +39,11 @@ def _ask_int(prompt: str, minimum: int = 0) -> int:
     
 
 def guide_user() -> KeyProfile:
-    print("=" * 64)
+    print("=" * 60)
     print("KEY MEASUREMENT GUIDE")
     print("Grab a caliper (0.01mm/0.1mm resolution) and the key.")
     print("All measurements are in millimeters.")
-    print("=" * 64)
+    print("=" * 60)
     
     name = input("\nName this key profile (e.g. 'front_door'): ").strip() or "key"
     

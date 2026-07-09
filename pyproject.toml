@@ -15,6 +15,9 @@ dependencies = [  ]
 [project.optional-dependencies]
 dev = [ "pytest>=8.0", "pytest-cov", "black", "ruff" ]
 
+[project.scripts]
+key-maker = "key_maker.cli:main"
+
 [tool.setuptools.packages.find]
 where = [ "src" ]
 
